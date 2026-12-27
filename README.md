@@ -1,14 +1,24 @@
 # CXFreeBSDEmulator
 
-Run statically linked FreeBSD programs (ELF OSABI 9) for i386, amd64, ARMv7 and arm64 with modeled user-space services: threads, signals, time, files, sockets and kqueue. Dynamically linked programs, which need `ld-elf.so.1`, do not run yet.
+Run FreeBSD programs (ELF) for i386, amd64, ARMv7 and arm64 on another system, with modeled user-space services: processes, threads, signals, time, files, sockets and kqueue. Static programs run by themselves. Dynamically linked programs use the loader and the libraries of a real FreeBSD system, which you supply.
 
 ## Run
 
 ```sh
-CXFreeBSDEmulator program.elf
+CXFreeBSDEmulator program
+CXFreeBSDEmulator --root DIR program arguments
 ```
 
-Use `CXFreeBSDEmulatorTUI` for the terminal interface or `CXFreeBSDEmulatorGUI` for the desktop interface. Use `--workdir` to set the host directory available to guest file operations.
+`DIR` is a folder with the unpacked FreeBSD system files (`libexec`, `lib`, `usr`). They are in the set `base.txz` of a FreeBSD release. The files are not part of this project.
+
+Use `CXFreeBSDEmulatorTUI` for the terminal interface or `CXFreeBSDEmulatorGUI` for the desktop interface. Use `--workdir` to set the host directory available to guest file operations. The program sees it as `/workdir`. A program can start others, for example a shell with pipelines: `--root DIR DIR/bin/sh`.
+
+## Limits
+
+- At most 64 processes run at once. The machine state cannot be saved while there is more than one.
+- Sockets connect only the processes of one emulator run; `socketpair` is not there.
+- There are no pseudo-terminals (`script`) and no process list (`ps`, `top`).
+- `long double` arithmetic has the precision of `double`.
 
 ## Build and package
 
