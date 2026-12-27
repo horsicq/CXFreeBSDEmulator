@@ -1,6 +1,6 @@
 # CXFreeBSDEmulator
 
-Run static FreeBSD i386 ELF32 applications with ELF OSABI 9 and modeled user-space services.
+Run statically linked FreeBSD programs (ELF OSABI 9) for i386, amd64, ARMv7 and arm64 with modeled user-space services: threads, signals, time, files, sockets and kqueue. Dynamically linked programs, which need `ld-elf.so.1`, do not run yet.
 
 ## Run
 
