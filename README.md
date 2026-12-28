@@ -13,6 +13,8 @@ CXFreeBSDEmulator --root DIR program arguments
 
 Use `CXFreeBSDEmulatorTUI` for the terminal interface or `CXFreeBSDEmulatorGUI` for the desktop interface. Use `--workdir` to set the host directory available to guest file operations. The program sees it as `/workdir`. A program can start others, for example a shell with pipelines: `--root DIR DIR/bin/sh`.
 
+Job control works in such a shell: Ctrl+Z stops the program in front, `jobs` lists the stopped ones, `fg` and `bg` let them go on, and Ctrl+C ends the program in front, not the emulator. Close the window or type `exit` to leave the shell; in the terminal interface, Ctrl+] closes the emulator.
+
 ## Limits
 
 - At most 64 processes run at once. The machine state cannot be saved while there is more than one.
